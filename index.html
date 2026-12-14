@@ -143,20 +143,108 @@
 
     <section class="section-wrap section-block" id="videos">
       <div class="section-heading">
-        <div><div class="eyebrow">05 / VIDEO PRESENTATION</div><h2>Project demonstrations</h2></div>
-        <p>Watch the project walkthrough, security demonstrations, and implementation overview.</p>
+        <div><div class="eyebrow">05 / VIDEO PRESENTATION</div><h2>Security flaw demonstrations</h2></div>
+        <p>Each vulnerability has its own dedicated demonstration video, following the six-flaw structure of the case study.</p>
       </div>
-      <div class="video-grid">
-        <article class="video-card">
-          <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_1"><div class="video-placeholder"><span class="play-button">▶</span><small>YOUTUBE VIDEO 01</small></div></div>
-          <div class="video-caption"><span>01 / OVERVIEW</span><h3>Project Introduction</h3><p>Replace this video link with the team's project introduction.</p></div>
+
+      <div class="flaw-video-list">
+        <article class="flaw-video-card" id="video-flaw-1">
+          <div class="flaw-video-info">
+            <span class="flaw-label">FLAW 01</span>
+            <h3>DOM-Based Cross-Site Scripting (XSS)</h3>
+            <p class="endpoint">/storefront/product.html#comment=...</p>
+            <p>The product page reads comment data from the URL fragment and places it into the page through an unsafe <code>innerHTML</code> sink.</p>
+            <div class="fix"><small>SECURE APPROACH</small><strong>Render untrusted content as text using <code>textContent</code>.</strong></div>
+          </div>
+          <div class="flaw-video-media">
+            <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_1">
+              <div class="video-placeholder"><span class="play-button">▶</span><small>ADD FLAW 1 YOUTUBE LINK</small></div>
+            </div>
+            <div class="video-caption"><span>DEMONSTRATION 01</span><p>Show the vulnerable behaviour and the corrected implementation.</p></div>
+          </div>
         </article>
-        <article class="video-card">
-          <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_2"><div class="video-placeholder"><span class="play-button">▶</span><small>YOUTUBE VIDEO 02</small></div></div>
-          <div class="video-caption"><span>02 / DEMONSTRATION</span><h3>Security Testing &amp; Fixes</h3><p>Replace this video link with the security demonstration.</p></div>
+
+        <article class="flaw-video-card" id="video-flaw-2">
+          <div class="flaw-video-info">
+            <span class="flaw-label">FLAW 02</span>
+            <h3>Insecure Direct Object Reference (IDOR)</h3>
+            <p class="endpoint">GET /api/orders/{order_id}/pdf</p>
+            <p>The invoice endpoint must verify that the authenticated user is authorized to access the requested order.</p>
+            <div class="fix"><small>SECURE APPROACH</small><strong>Check order ownership and authorization on every invoice request.</strong></div>
+          </div>
+          <div class="flaw-video-media">
+            <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_2">
+              <div class="video-placeholder"><span class="play-button">▶</span><small>ADD FLAW 2 YOUTUBE LINK</small></div>
+            </div>
+            <div class="video-caption"><span>DEMONSTRATION 02</span><p>Demonstrate the access-control issue using test accounts and the ownership check.</p></div>
+          </div>
+        </article>
+
+        <article class="flaw-video-card" id="video-flaw-3">
+          <div class="flaw-video-info">
+            <span class="flaw-label">FLAW 03</span>
+            <h3>Unrestricted Avatar Upload</h3>
+            <p class="endpoint">POST /merchant/avatar/upload</p>
+            <p>Avatar uploads need strict validation and safe storage so that untrusted files cannot be treated as executable content.</p>
+            <div class="fix"><small>SECURE APPROACH</small><strong>Validate file content and type, limit uploads, and store files outside the web root.</strong></div>
+          </div>
+          <div class="flaw-video-media">
+            <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_3">
+              <div class="video-placeholder"><span class="play-button">▶</span><small>ADD FLAW 3 YOUTUBE LINK</small></div>
+            </div>
+            <div class="video-caption"><span>DEMONSTRATION 03</span><p>Show safe upload validation and storage controls in the local demo.</p></div>
+          </div>
+        </article>
+
+        <article class="flaw-video-card" id="video-flaw-4">
+          <div class="flaw-video-info">
+            <span class="flaw-label">FLAW 04</span>
+            <h3>Permissive CORS Configuration</h3>
+            <p class="endpoint">Merchant Microservice API</p>
+            <p>The API's permissive combination of <code>Access-Control-Allow-Origin: *</code> and credentials creates an unsafe cross-origin policy.</p>
+            <div class="fix"><small>SECURE APPROACH</small><strong>Use an explicit trusted-origin allowlist and configure credentials deliberately.</strong></div>
+          </div>
+          <div class="flaw-video-media">
+            <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_4">
+              <div class="video-placeholder"><span class="play-button">▶</span><small>ADD FLAW 4 YOUTUBE LINK</small></div>
+            </div>
+            <div class="video-caption"><span>DEMONSTRATION 04</span><p>Explain the CORS configuration and show the trusted-origin policy.</p></div>
+          </div>
+        </article>
+
+        <article class="flaw-video-card" id="video-flaw-5">
+          <div class="flaw-video-info">
+            <span class="flaw-label">FLAW 05</span>
+            <h3>SQL Injection in ORDER BY Clause</h3>
+            <p class="endpoint">GET /catalog/filter?sort=...</p>
+            <p>Unvalidated sorting input must not be concatenated directly into the SQL <code>ORDER BY</code> clause.</p>
+            <div class="fix"><small>SECURE APPROACH</small><strong>Allowlist valid sort columns and sort directions before building the query.</strong></div>
+          </div>
+          <div class="flaw-video-media">
+            <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_5">
+              <div class="video-placeholder"><span class="play-button">▶</span><small>ADD FLAW 5 YOUTUBE LINK</small></div>
+            </div>
+            <div class="video-caption"><span>DEMONSTRATION 05</span><p>Show the unsafe sorting design and its allowlist-based correction.</p></div>
+          </div>
+        </article>
+
+        <article class="flaw-video-card" id="video-flaw-6">
+          <div class="flaw-video-info">
+            <span class="flaw-label">FLAW 06</span>
+            <h3>Cross-Site Request Forgery (CSRF)</h3>
+            <p class="endpoint">Merchant Payout Settings</p>
+            <p>Sensitive payout-setting changes require a request-integrity check so that a browser cannot submit an unauthorized cross-site request.</p>
+            <div class="fix"><small>SECURE APPROACH</small><strong>Use CSRF tokens, appropriate SameSite cookie settings, and server-side validation.</strong></div>
+          </div>
+          <div class="flaw-video-media">
+            <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_6">
+              <div class="video-placeholder"><span class="play-button">▶</span><small>ADD FLAW 6 YOUTUBE LINK</small></div>
+            </div>
+            <div class="video-caption"><span>DEMONSTRATION 06</span><p>Demonstrate the CSRF protection applied to merchant payout settings.</p></div>
+          </div>
         </article>
       </div>
-      <p class="note">To add a video, replace <code>VIDEO_ID_1</code> or <code>VIDEO_ID_2</code> in <code>index.html</code> with a YouTube URL. Standard watch links and youtu.be links are supported.</p>
+      <p class="note">To add each video, replace the corresponding <code>VIDEO_ID_1</code> through <code>VIDEO_ID_6</code> value in the <code>data-video</code> attribute with its YouTube URL. Standard YouTube watch links and youtu.be links are supported.</p>
     </section>
 
     <section class="section-wrap repository-section" id="repository">

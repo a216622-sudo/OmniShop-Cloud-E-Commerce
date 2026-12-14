@@ -1,16 +1,14 @@
-// Add your group's YouTube links and GitHub repository URL below.
+// Add your group's GitHub repository URL here.
 const PROJECT_REPOSITORY_URL = "https://github.com/REPLACE-WITH-YOUR-USERNAME/REPLACE-WITH-REPOSITORY";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const repoLink = document.getElementById("repoLink");
-if (PROJECT_REPOSITORY_URL.includes("REPLACE-WITH")) {
-  repoLink.href = "https://github.com/";
-} else {
-  repoLink.href = PROJECT_REPOSITORY_URL;
-}
+repoLink.href = PROJECT_REPOSITORY_URL.includes("REPLACE-WITH")
+  ? "https://github.com/"
+  : PROJECT_REPOSITORY_URL;
 
-// Supports youtube.com/watch?v=..., youtu.be/..., and youtube.com/shorts/...
+// Supports youtube.com/watch?v=..., youtu.be/..., youtube.com/shorts/..., and /live/...
 function getYouTubeEmbedUrl(rawUrl) {
   try {
     const url = new URL(rawUrl);
@@ -18,7 +16,7 @@ function getYouTubeEmbedUrl(rawUrl) {
 
     if (url.hostname === "youtu.be" || url.hostname.endsWith(".youtu.be")) {
       videoId = url.pathname.split("/").filter(Boolean)[0] || "";
-    } else if (url.hostname.includes("youtube.com")) {
+    } else if (url.hostname === "youtube.com" || url.hostname.endsWith(".youtube.com")) {
       if (url.pathname === "/watch") {
         videoId = url.searchParams.get("v") || "";
       } else {
@@ -34,15 +32,13 @@ function getYouTubeEmbedUrl(rawUrl) {
   }
 }
 
-document.querySelectorAll(".video-frame").forEach((frame) => {
-  const rawUrl = frame.dataset.video || "";
-  const embedUrl = getYouTubeEmbedUrl(rawUrl);
-
-  if (!embedUrl) return; // Keep the placeholder visible until a valid URL is supplied.
+document.querySelectorAll(".video-frame").forEach((frame, index) => {
+  const embedUrl = getYouTubeEmbedUrl(frame.dataset.video || "");
+  if (!embedUrl) return;
 
   const iframe = document.createElement("iframe");
   iframe.src = embedUrl;
-  iframe.title = "YouTube project demonstration";
+  iframe.title = `OmniShop security flaw ${index + 1} demonstration`;
   iframe.loading = "lazy";
   iframe.referrerPolicy = "strict-origin-when-cross-origin";
   iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
