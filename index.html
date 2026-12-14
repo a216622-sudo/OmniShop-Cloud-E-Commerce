@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OmniShop Secure Programming Group Project e-portfolio">
+  <title>OmniShop | Secure Programming E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="OmniShop home">
+      <span class="brand-mark">O</span>
+      <span>OMNISHOP<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#overview">Overview</a>
+      <a href="#security">Security</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#team">Our Team</a>
+      <a href="#videos">Videos</a>
+    </nav>
+    <a class="header-link" href="#repository">Project Repository <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> TTTN3133 · SECURE PROGRAMMING</div>
+        <h1>Building a more<br><span>secure</span> OmniShop.</h1>
+        <p class="hero-lead">A security-focused review and remediation of a cloud e-commerce platform and its merchant microservice API.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#overview">Explore the project <span>↓</span></a>
+          <a class="button button-ghost" href="#videos">Watch demonstrations <span>↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <div><small>COURSE</small><strong>TTTN3133</strong></div>
+          <div><small>CASE STUDY</small><strong>06 · OMNISHOP</strong></div>
+          <div><small>SESSION</small><strong>2026 / 2027</strong></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="OmniShop security dashboard illustration">
+        <div class="visual-top"><span class="window-dots">● ● ●</span><span>SECURITY OVERVIEW / 01</span><span class="live-label">● LOCAL DEMO</span></div>
+        <div class="visual-shield"><div class="shield-ring"><span>✓</span></div></div>
+        <div class="visual-status"><span>APPLICATION STATUS</span><strong>Hardened demo environment</strong></div>
+        <div class="visual-grid">
+          <div><small>SECURITY AREAS</small><strong>06</strong></div>
+          <div><small>IMPLEMENTATIONS</small><strong>02</strong></div>
+          <div><small>MODE</small><strong>LOCAL</strong></div>
+        </div>
+        <div class="visual-code"><span>01</span> validateInput(); <b>// validate before processing</b></div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="overview">
+      <div class="section-heading">
+        <div><div class="eyebrow">01 / PROJECT OVERVIEW</div><h2>About the project</h2></div>
+        <p>Understanding the risks, identifying weaknesses, and applying secure coding practices to improve the application.</p>
+      </div>
+      <div class="overview-grid">
+        <article class="panel overview-main">
+          <div class="panel-icon">⌘</div>
+          <h3>OmniShop Cloud E-Commerce &amp; Merchant Microservice API</h3>
+          <p>This case study examines common web application security weaknesses in an e-commerce environment. The project demonstrates vulnerable behaviours in a controlled local setup, then presents safer implementations and the reasoning behind each remediation.</p>
+          <div class="tag-row"><span>Web Application Security</span><span>Secure Coding</span><span>Microservice API</span></div>
+        </article>
+        <article class="panel objective-panel">
+          <div class="eyebrow">PROJECT OBJECTIVES</div>
+          <ul class="check-list">
+            <li>Identify and explain security weaknesses.</li>
+            <li>Assess threats using DFD and STRIDE.</li>
+            <li>Map findings to security classifications.</li>
+            <li>Implement and verify secure code fixes.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="detail-strip">
+        <div><small>COURSE</small><strong>TTTN3133 – Secure Programming</strong></div>
+        <div><small>LECTURER</small><strong>Ts. Dr. Nur Hanis Sabrina</strong></div>
+        <div><small>SEMESTER</small><strong>Semester I, 2026/2027</strong></div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="security">
+      <div class="section-heading">
+        <div><div class="eyebrow">02 / SECURITY ANALYSIS</div><h2>Six security weaknesses</h2></div>
+        <p>Each issue is demonstrated in a controlled environment and paired with a mitigation strategy.</p>
+      </div>
+      <div class="security-grid">
+        <article class="security-card"><span class="number">01</span><div class="security-icon">⌁</div><h3>DOM-Based Cross-Site Scripting</h3><p>Untrusted content must not be inserted into the page as executable HTML.</p><div class="fix"><small>SECURE APPROACH</small><strong>Use safe text rendering such as <code>textContent</code>.</strong></div><span class="mapping">Input validation · Output encoding</span></article>
+        <article class="security-card"><span class="number">02</span><div class="security-icon">▣</div><h3>Insecure Direct Object Reference</h3><p>Users must not be able to access another customer's invoice by changing an identifier.</p><div class="fix"><small>SECURE APPROACH</small><strong>Enforce ownership and authorization on every request.</strong></div><span class="mapping">Access control · Authorization</span></article>
+        <article class="security-card"><span class="number">03</span><div class="security-icon">⇧</div><h3>Unrestricted File Upload</h3><p>Uploaded avatar files require validation and safe storage controls.</p><div class="fix"><small>SECURE APPROACH</small><strong>Validate file content and type; store files outside the web root.</strong></div><span class="mapping">File handling · Input validation</span></article>
+        <article class="security-card"><span class="number">04</span><div class="security-icon">◎</div><h3>Permissive CORS Policy</h3><p>Cross-origin access should only be granted to trusted application origins.</p><div class="fix"><small>SECURE APPROACH</small><strong>Apply a strict trusted-origin allowlist.</strong></div><span class="mapping">Security configuration</span></article>
+        <article class="security-card"><span class="number">05</span><div class="security-icon">⌕</div><h3>SQL Injection in Sorting</h3><p>Dynamic sorting input must not be inserted directly into an SQL query.</p><div class="fix"><small>SECURE APPROACH</small><strong>Allowlist permitted column names and sort directions.</strong></div><span class="mapping">Query safety · Input validation</span></article>
+        <article class="security-card"><span class="number">06</span><div class="security-icon">⛨</div><h3>Cross-Site Request Forgery</h3><p>Sensitive merchant settings need protection against unauthorized cross-site requests.</p><div class="fix"><small>SECURE APPROACH</small><strong>Use CSRF tokens and appropriate cookie settings.</strong></div><span class="mapping">Request integrity · Session security</span></article>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block architecture-section" id="architecture">
+      <div class="section-heading">
+        <div><div class="eyebrow">03 / DESIGN &amp; METHODOLOGY</div><h2>Security by design</h2></div>
+        <p>The project combines threat modelling, code review, static analysis, and secure refactoring.</p>
+      </div>
+      <div class="architecture-panel panel">
+        <div class="architecture-flow">
+          <div class="flow-node"><span>01</span><strong>Client</strong><small>Browser interface</small></div>
+          <div class="flow-arrow">⟶</div>
+          <div class="flow-node"><span>02</span><strong>API Layer</strong><small>Validation &amp; access control</small></div>
+          <div class="flow-arrow">⟶</div>
+          <div class="flow-node"><span>03</span><strong>Application</strong><small>Business logic</small></div>
+          <div class="flow-arrow">⟶</div>
+          <div class="flow-node"><span>04</span><strong>Database</strong><small>Persistent data</small></div>
+        </div>
+        <div class="method-grid">
+          <div><b>DFD &amp; Trust Boundaries</b><p>Identify data flows, assets, and trust boundaries.</p></div>
+          <div><b>STRIDE Threat Modelling</b><p>Evaluate spoofing, tampering, repudiation, disclosure, denial of service, and elevation of privilege.</p></div>
+          <div><b>Static Analysis</b><p>Use Semgrep rules to support source-code review.</p></div>
+          <div><b>Secure Refactoring</b><p>Apply authorization, safe output handling, validation, and request protections.</p></div>
+        </div>
+      </div>
+      <p class="note">The architecture above is a high-level conceptual view for the portfolio. Refer to the project report and repository for the detailed design and implementation.</p>
+    </section>
+
+    <section class="section-wrap section-block" id="team">
+      <div class="section-heading">
+        <div><div class="eyebrow">04 / PROJECT MEMBERS</div><h2>Meet the team</h2></div>
+        <p>Group project team · TTTN3133 Secure Programming.</p>
+      </div>
+      <div class="team-grid">
+        <article class="team-card"><div class="avatar">NA</div><div><h3>Nafiz Adnin bin Noor Maisam</h3><p>Matric No. A214430</p></div></article>
+        <article class="team-card"><div class="avatar">NA</div><div><h3>Nazif Adnin bin Noor Maisam</h3><p>Matric No. A197174</p></div></article>
+        <article class="team-card"><div class="avatar">MA</div><div><h3>Muhammad Amirul Haizat bin Mod Azmi</h3><p>Matric No. A216622</p></div></article>
+        <article class="team-card"><div class="avatar">MZ</div><div><h3>Muhammad Zafran Danish bin Ahmad Zarani</h3><p>Matric No. A216634</p></div></article>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="videos">
+      <div class="section-heading">
+        <div><div class="eyebrow">05 / VIDEO PRESENTATION</div><h2>Project demonstrations</h2></div>
+        <p>Watch the project walkthrough, security demonstrations, and implementation overview.</p>
+      </div>
+      <div class="video-grid">
+        <article class="video-card">
+          <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_1"><div class="video-placeholder"><span class="play-button">▶</span><small>YOUTUBE VIDEO 01</small></div></div>
+          <div class="video-caption"><span>01 / OVERVIEW</span><h3>Project Introduction</h3><p>Replace this video link with the team's project introduction.</p></div>
+        </article>
+        <article class="video-card">
+          <div class="video-frame" data-video="https://www.youtube.com/watch?v=VIDEO_ID_2"><div class="video-placeholder"><span class="play-button">▶</span><small>YOUTUBE VIDEO 02</small></div></div>
+          <div class="video-caption"><span>02 / DEMONSTRATION</span><h3>Security Testing &amp; Fixes</h3><p>Replace this video link with the security demonstration.</p></div>
+        </article>
+      </div>
+      <p class="note">To add a video, replace <code>VIDEO_ID_1</code> or <code>VIDEO_ID_2</code> in <code>index.html</code> with a YouTube URL. Standard watch links and youtu.be links are supported.</p>
+    </section>
+
+    <section class="section-wrap repository-section" id="repository">
+      <div class="repository-box">
+        <div><div class="eyebrow">06 / SOURCE CODE</div><h2>Explore the repository.</h2><p>View the source code, documentation, security fixes, and project materials.</p></div>
+        <a class="button button-primary" id="repoLink" href="https://github.com/" target="_blank" rel="noopener noreferrer">Open GitHub Repository ↗</a>
+      </div>
+      <p class="repo-edit">Update the GitHub URL in <code>script.js</code> before publishing.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#home"><span class="brand-mark">O</span><span>OMNISHOP<span class="brand-dot">.</span></span></a>
+    <p>TTTN3133 · Secure Programming · Semester I 2026/2027</p>
+    <span>© <span id="year"></span> OmniShop Group Project</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
